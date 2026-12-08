@@ -1,0 +1,623 @@
+
+/* ==========================================
+   SKILLS SECTION
+========================================== */
+
+.skills-section {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+
+  padding: 110px 7vw 90px;
+
+  overflow: hidden;
+
+  border-top: 1px solid rgba(110, 180, 220, 0.16);
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 6, 11, 0.62),
+      rgba(5, 6, 17, 0.54)
+    );
+}
+
+.skills-container {
+  width: 100%;
+  max-width: 1650px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.skills-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 35px;
+
+  margin-bottom: 34px;
+}
+
+.skills-heading-main {
+  max-width: 760px;
+}
+
+.skills-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 19px;
+
+  color: #AABBD0;
+
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+}
+
+.skills-kicker span:first-child {
+  color: var(--cyan);
+}
+
+.skills-kicker-line {
+  width: 30px;
+  height: 1px;
+
+  background: rgba(85, 223, 255, 0.65);
+}
+
+.skills-title {
+  color: #F2F6FB;
+
+  font-size: clamp(46px, 4.8vw, 70px);
+  font-weight: 650;
+
+  line-height: 1.06;
+  letter-spacing: -0.06em;
+}
+
+.skills-title span {
+  display: block;
+  color: #899AB0;
+}
+
+.skills-introduction {
+  max-width: 680px;
+
+  margin-top: 16px;
+
+  color: #BAC6D4;
+
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+/* Status */
+
+.skills-status {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  flex-shrink: 0;
+  margin-bottom: 6px;
+
+  color: #B0BDCC;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.skills-status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #70E4B1;
+
+  box-shadow:
+    0 0 10px rgba(112, 228, 177, 0.8);
+}
+
+/* ==========================================
+   TWO SKILL LAYERS
+========================================== */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 22px;
+}
+
+/* ==========================================
+   SKILL PANELS
+========================================== */
+
+.skill-layer-card {
+  --skill-accent: #55DFFF;
+  --skill-soft: rgba(85, 223, 255, 0.10);
+  --skill-border: rgba(85, 223, 255, 0.28);
+
+  min-width: 0;
+  min-height: 525px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: clamp(26px, 2.5vw, 36px);
+
+  border: 1px solid var(--skill-border);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(7, 24, 36, 0.91),
+      rgba(4, 10, 18, 0.92)
+    );
+
+  backdrop-filter: blur(17px);
+  -webkit-backdrop-filter: blur(17px);
+
+  box-shadow:
+    0 20px 65px rgba(0, 0, 0, 0.22),
+    inset 0 0 40px var(--skill-soft);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.skill-cyan {
+  --skill-accent: #55DFFF;
+  --skill-soft: rgba(85, 223, 255, 0.09);
+  --skill-border: rgba(85, 223, 255, 0.30);
+}
+
+.skill-violet {
+  --skill-accent: #AA91FF;
+  --skill-soft: rgba(145, 115, 255, 0.12);
+  --skill-border: rgba(145, 115, 255, 0.32);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(27, 19, 48, 0.93),
+      rgba(7, 8, 20, 0.93)
+    );
+}
+
+.skill-layer-card:hover {
+  transform: translateY(-4px);
+
+  border-color: var(--skill-accent);
+
+  box-shadow:
+    0 20px 70px rgba(0, 0, 0, 0.3),
+    0 0 28px var(--skill-soft);
+}
+
+/* ==========================================
+   CARD HEADER
+========================================== */
+
+.skill-layer-header {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid rgba(150, 190, 220, 0.17);
+}
+
+.skill-layer-number {
+  flex-shrink: 0;
+
+  color: var(--skill-accent);
+
+  font-size: 52px;
+  font-weight: 650;
+
+  line-height: 1;
+  letter-spacing: -0.08em;
+
+  text-shadow: 0 0 25px var(--skill-soft);
+}
+
+.skill-layer-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.skill-layer-details > span {
+  color: #A2B1C3;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.skill-layer-details h3 {
+  margin-top: 6px;
+
+  color: #F0F5FB;
+
+  font-size: clamp(20px, 1.8vw, 27px);
+  font-weight: 600;
+
+  letter-spacing: -0.035em;
+}
+
+.skill-node-count {
+  flex-shrink: 0;
+
+  color: var(--skill-accent);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.skill-layer-description {
+  min-height: 60px;
+
+  margin: 20px 0 22px;
+
+  color: #C0CBD8;
+
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* ==========================================
+   INDIVIDUAL SKILL NODES
+========================================== */
+
+.skill-node-list {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 11px;
+}
+
+.skill-node {
+  min-width: 0;
+  min-height: 62px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 11px 13px;
+
+  border: 1px solid rgba(140, 180, 210, 0.18);
+
+  background: rgba(3, 10, 18, 0.65);
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* The final node spans the full width in both cards */
+.skill-node:last-child {
+  grid-column: 1 / -1;
+}
+
+.skill-node:hover {
+  background: var(--skill-soft);
+
+  border-color: var(--skill-border);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 0 18px var(--skill-soft);
+}
+
+.skill-node-index {
+  flex-shrink: 0;
+
+  color: #8297AC;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.skill-node-dot {
+  position: relative;
+  flex-shrink: 0;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+
+  background: var(--skill-accent);
+
+  box-shadow: 0 0 12px var(--skill-accent);
+}
+
+.skill-node-name {
+  flex: 1;
+  min-width: 0;
+
+  color: #E6EEF7;
+
+  font-size: 16px;
+  font-weight: 550;
+
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.skill-node-arrow {
+  flex-shrink: 0;
+
+  color: var(--skill-accent);
+
+  opacity: 0.65;
+
+  font-size: 17px;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.skill-node:hover .skill-node-arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   COMPUTATION FLOW
+========================================== */
+
+.skill-layer-process {
+  margin-top: auto;
+
+  padding-top: 25px;
+  padding-bottom: 17px;
+}
+
+.skill-process-label {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #8498AE;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+.skill-process-flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 9px;
+}
+
+.skill-process-flow > span {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 9px;
+
+  color: var(--skill-accent);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.skill-process-flow i {
+  color: #74879B;
+  font-size: 13px;
+  font-style: normal;
+}
+
+/* ==========================================
+   CARD FOOTER
+========================================== */
+
+.skill-layer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid rgba(140, 180, 210, 0.17);
+
+  color: #96A7B9;
+
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.skill-layer-footer span:first-child {
+  color: var(--skill-accent);
+}
+
+/* ==========================================
+   BOTTOM READOUT
+========================================== */
+
+.skills-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-top: 25px;
+  padding-top: 16px;
+
+  border-top: 1px solid rgba(130, 180, 215, 0.15);
+
+  color: #A0B0C1;
+
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.skills-bottom-copy {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.skills-bottom-copy p span {
+  color: var(--cyan);
+}
+
+.skills-bottom-right {
+  color: #8092A5;
+  text-align: right;
+}
+
+.skills-bottom-dot {
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #70E4B1;
+
+  box-shadow: 0 0 10px rgba(112, 228, 177, 0.7);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+  .skills-section {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .skills-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .skills-section {
+    padding: 105px 6vw 85px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-title {
+    font-size: 43px;
+  }
+
+  .skills-introduction {
+    font-size: 15px;
+  }
+
+  .skill-layer-card {
+    min-height: 0;
+    padding: 25px;
+  }
+
+  .skill-layer-number {
+    font-size: 43px;
+  }
+
+  .skill-layer-process {
+    margin-top: 25px;
+  }
+
+  .skills-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-kicker {
+    gap: 7px;
+    font-size: 8px;
+  }
+
+  .skills-title {
+    font-size: 37px;
+  }
+
+  .skill-layer-header {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .skill-node-list {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-node:last-child {
+    grid-column: auto;
+  }
+
+  .skill-node-name {
+    font-size: 15px;
+  }
+
+  .skill-process-flow {
+    gap: 7px;
+  }
+
+  .skill-process-flow > span {
+    font-size: 9px;
+  }
+
+  .skill-layer-footer {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-layer-card,
+  .skill-node,
+  .skill-node-arrow {
+    transition: none;
+  }
+}
+

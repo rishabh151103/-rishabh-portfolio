@@ -1,0 +1,651 @@
+
+/* ==========================================
+   SCENE BACKGROUND
+========================================== */
+
+.scene-background {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  z-index: 0;
+  isolation: isolate;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  background: #03060b;
+}
+
+.scene-background canvas {
+  position: absolute !important;
+  inset: 0;
+
+  z-index: 1;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  display: block;
+}
+
+
+/* ==========================================
+   ATMOSPHERIC LIGHTING
+========================================== */
+
+.scene-atmosphere {
+  position: absolute;
+  inset: -15%;
+
+  z-index: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 70% 42%,
+      rgba(0, 174, 255, 0.13),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 20% 80%,
+      rgba(105, 55, 255, 0.09),
+      transparent 40%
+    );
+
+  filter: blur(55px);
+
+  animation: atmosphereDrift 16s ease-in-out infinite alternate;
+
+  transition:
+    opacity 1.2s ease,
+    transform 1.5s ease;
+}
+
+@keyframes atmosphereDrift {
+  0% {
+    transform: translate3d(-2%, 1%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(1%, -2%, 0) scale(1.08);
+  }
+
+  100% {
+    transform: translate3d(2%, 1%, 0) scale(1.04);
+  }
+}
+
+
+/* ==========================================
+   COMPUTATIONAL FLOOR
+========================================== */
+
+.scene-grid {
+  position: absolute;
+
+  left: -35%;
+  right: -35%;
+
+  bottom: -40%;
+  height: 75%;
+
+  z-index: 2;
+
+  transform:
+    perspective(650px)
+    rotateX(62deg);
+
+  transform-origin: center top;
+
+  background-image:
+    linear-gradient(
+      rgba(38, 164, 220, 0.11) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(38, 164, 220, 0.11) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgba(0, 0, 0, 0.8) 25%,
+      black 75%,
+      transparent
+    );
+
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgba(0, 0, 0, 0.8) 25%,
+      black 75%,
+      transparent
+    );
+
+  opacity: 0.55;
+}
+
+
+/* ==========================================
+   NEURAL LAYER LABELS
+========================================== */
+
+.scene-label {
+  position: absolute;
+  z-index: 4;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  color: rgba(160, 210, 235, 0.65);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+
+  text-shadow: 0 0 15px rgba(70, 205, 255, 0.35);
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s ease,
+    visibility 0.7s ease;
+}
+
+.scene-label span {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.scene-label-input {
+  left: 8%;
+  top: 42%;
+}
+
+.scene-label-hidden {
+  left: 61%;
+  top: 19%;
+}
+
+.scene-label-output {
+  right: 7%;
+  top: 43%;
+}
+
+
+/* ==========================================
+   INPUT LAYER FOCUS
+========================================== */
+
+.scene-focus-readout {
+  position: absolute;
+
+  left: 8%;
+  bottom: 9%;
+
+  z-index: 4;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+
+  color: #5fdfff;
+
+  opacity: 0;
+  transform: translateY(12px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.scene-focus-readout strong {
+  color: #8ceaff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.scene-focus-readout > span:last-child {
+  color: rgba(145, 195, 220, 0.75);
+  font-size: 10px;
+}
+
+
+/* ==========================================
+   HOME SYSTEM STATUS
+========================================== */
+
+.scene-readout {
+  position: absolute;
+
+  right: 8%;
+  bottom: 9%;
+
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: rgba(150, 195, 220, 0.65);
+
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+
+  transition: opacity 0.7s ease;
+}
+
+
+/* ==========================================
+   STATUS INDICATOR
+========================================== */
+
+.readout-status {
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #63efc0;
+
+  box-shadow:
+    0 0 7px rgba(99, 239, 192, 0.9),
+    0 0 16px rgba(99, 239, 192, 0.45);
+
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+
+/* ==========================================
+   CINEMATIC VIGNETTE
+========================================== */
+
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(2, 5, 10, 0.25),
+      transparent 18%,
+      transparent 75%,
+      rgba(2, 5, 10, 0.42)
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 45%,
+      rgba(0, 0, 0, 0.36) 100%
+    );
+}
+
+
+/* ==========================================
+   ABOUT VIEW
+========================================== */
+
+.scene-background[data-view="about"] {
+  background: #02070c;
+}
+
+.scene-background[data-view="about"] .scene-atmosphere {
+  opacity: 0.85;
+  transform: scale(1.12);
+}
+
+.scene-background[data-view="about"] .scene-grid {
+  opacity: 0.28;
+  transform:
+    perspective(650px)
+    rotateX(62deg)
+    scale(1.08);
+}
+
+/* Hide hidden/output layer labels */
+
+.scene-background[data-view="about"] .scene-label-hidden,
+.scene-background[data-view="about"] .scene-label-output {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+}
+
+/* Keep input label visible */
+
+.scene-background[data-view="about"] .scene-label-input {
+  left: 7%;
+  top: 30%;
+
+  color: rgba(120, 220, 255, 0.95);
+}
+
+/* Show focus indicator */
+
+.scene-background[data-view="about"] .scene-focus-readout {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hide Home readout */
+
+.scene-background[data-view="about"] .scene-readout {
+  opacity: 0;
+}
+
+
+/* ==========================================
+   INPUT NEURON LABELS
+========================================== */
+
+.neuron-input-tag {
+  position: relative;
+
+  min-width: 105px;
+
+  padding: 8px 11px;
+
+  /* Label is anchored to the left of the neuron */
+  transform: translate(-100%, -50%);
+
+  text-align: right;
+
+  border-right: 2px solid #53dfff;
+  border-top: 1px solid rgba(83, 223, 255, 0.25);
+
+  background:
+    linear-gradient(
+      270deg,
+      rgba(10, 38, 56, 0.96),
+      rgba(3, 12, 23, 0.78)
+    );
+
+  color: #D2F7FF;
+
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+
+  box-shadow:
+    0 0 16px rgba(65, 195, 255, 0.12),
+    0 4px 20px rgba(0, 0, 0, 0.35);
+
+  opacity: 0;
+
+  transition:
+    opacity 0.35s ease,
+    border-color 0.35s ease;
+
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+  .scene-label-hidden {
+    left: 65%;
+  }
+
+  .scene-focus-readout {
+    left: 5%;
+    bottom: 7%;
+  }
+
+  .scene-readout {
+    right: 5%;
+    bottom: 7%;
+  }
+
+  .scene-grid {
+    background-size: 50px 50px;
+  }
+
+  .neuron-input-tag {
+    font-size: 10px;
+    min-width: 95px;
+  }
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+  .scene-label {
+    font-size: 7px;
+  }
+
+  .scene-label-input {
+    left: 5%;
+    top: 24%;
+  }
+
+  .scene-label-hidden,
+  .scene-label-output,
+  .scene-readout {
+    display: none;
+  }
+
+  .scene-focus-readout {
+    left: 5%;
+    bottom: 5%;
+    font-size: 8px;
+  }
+
+  .scene-focus-readout strong {
+    font-size: 9px;
+  }
+
+  .scene-grid {
+    left: -70%;
+    right: -70%;
+    background-size: 42px 42px;
+  }
+
+  .neuron-input-tag {
+    font-size: 8px;
+    min-width: 75px;
+    padding: 5px 7px;
+  }
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-atmosphere,
+  .readout-status {
+    animation: none;
+  }
+
+  .scene-background *,
+  .scene-background {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* ==========================================
+   PROJECT LAYER LABEL
+========================================== */
+
+.scene-label-projects {
+  position: absolute;
+  right: 21%;
+  top: 31%;
+}
+
+/* ==========================================
+   SKILLS LAYER READOUT
+========================================== */
+
+.scene-skills-readout {
+  position: absolute;
+
+  left: 8%;
+  bottom: 9%;
+
+  z-index: 4;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  color: #BBA9FF;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+
+  opacity: 0;
+  transform: translateY(12px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.scene-skills-readout strong {
+  color: #C9B9FF;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.scene-skills-readout > span:last-child {
+  color: #A2A9C8;
+  font-size: 9px;
+}
+
+/* ==========================================
+   SKILLS VIEW
+========================================== */
+
+.scene-background[data-view="skills"] {
+  background: #050610;
+}
+
+.scene-background[data-view="skills"] .scene-skills-readout {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scene-background[data-view="skills"] .scene-focus-readout,
+.scene-background[data-view="skills"] .scene-readout {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Focus on hidden layers 02 and 03 */
+
+.scene-background[data-view="skills"] .scene-label-input,
+.scene-background[data-view="skills"] .scene-label-projects,
+.scene-background[data-view="skills"] .scene-label-output {
+  opacity: 0.12;
+  visibility: hidden;
+}
+
+.scene-background[data-view="skills"] .scene-label-hidden {
+  left: 43%;
+  top: 18%;
+
+  opacity: 1;
+  visibility: visible;
+
+  color: #D1C2FF;
+  transform: scale(1.08);
+}
+
+.scene-background[data-view="skills"] .scene-label-hidden span {
+  color: #B59AFF;
+}
+
+/* Violet and blue atmospheric lighting */
+
+.scene-background[data-view="skills"] .scene-atmosphere {
+  opacity: 1;
+
+  background:
+    radial-gradient(
+      ellipse at 45% 42%,
+      rgba(110, 75, 220, 0.20),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 75% 55%,
+      rgba(25, 145, 220, 0.13),
+      transparent 45%
+    );
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .scene-label-projects,
+  .scene-label-output {
+    display: none;
+  }
+
+  .scene-skills-readout {
+    left: 5%;
+    bottom: 5%;
+    font-size: 8px;
+  }
+
+  .scene-skills-readout strong {
+    font-size: 9px;
+  }
+
+  .scene-background[data-view="skills"] .scene-label-hidden {
+    left: 5%;
+    top: 18%;
+  }
+}
+
+
+
+
